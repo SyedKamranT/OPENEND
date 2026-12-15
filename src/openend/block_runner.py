@@ -1,4 +1,4 @@
-"""Offline development-block engineering trial with selection freeze and replay."""
+"""Development-block trial with selection freeze and saved-response replay."""
 
 import argparse
 import io
@@ -46,7 +46,7 @@ def selections(blocks):
     ]
 
 
-def run(output, root, plan=None):
+def run(output, root, plan=None, *, backend=None, protocol=None):
     plan = PLAN if plan is None else plan
     output, root = Path(output), Path(root)
     output.mkdir(parents=True, exist_ok=False)
@@ -56,18 +56,22 @@ def run(output, root, plan=None):
                 output / f"{block}-{role}.json",
                 record(plan["master_seed"], block, role, plan["search"]["per_family"]),
             )
-    (output / "protocol.md").write_bytes(
-        (root / "docs/development-blocks-v1-protocol.md").read_bytes()
-    )
+    protocol = protocol or root / "docs/development-blocks-v1-protocol.md"
+    (output / "protocol.md").write_bytes(Path(protocol).read_bytes())
     source = source_manifest(root)
     snapshot_source(root, source, output / "source.zip")
-    backend = Offline()
+    backend = Offline() if backend is None else backend
+    identity = backend.identity()
     manifest = {
-        "experiment_kind": "development-blocks-offline-v1",
+        "experiment_kind": (
+            "development-blocks-offline-v1"
+            if identity["kind"] == "offline_mutation"
+            else "development-blocks-live-v1"
+        ),
         "status": "running",
         "plan": plan,
         "source": source,
-        "backend": backend.identity(),
+        "backend": identity,
         "input_files": {p.name: file_hash(p) for p in output.iterdir()},
     }
     write_json(output / "run_manifest.json", manifest)
@@ -113,7 +117,7 @@ def replay(output):
     verify_artifacts(output)
     manifest = json.loads((output / "run_manifest.json").read_text())
     if (
-        manifest["experiment_kind"] != "development-blocks-offline-v1"
+        manifest["experiment_kind"] not in {"development-blocks-offline-v1", "development-blocks-live-v1"}
         or manifest["status"] != "completed"
     ):
         raise ValueError("not complete block study")
@@ -131,7 +135,7 @@ def replay(output):
                 raise ValueError("dataset mismatch")
 
         class Recorded:
-            context = 8192
+            context = manifest["backend"]["options"]["num_ctx"]
 
             def __init__(self, records):
                 self.events = [e for r in records for e in r["events"]]

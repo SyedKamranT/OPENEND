@@ -54,3 +54,37 @@ def test_searches_finish_and_selection_is_written_before_evaluation(tmp_path, mo
     result = block_runner.run(output, ROOT, plan)
     assert result["blocks"] == 2 and result["paired_runs"] == 4
     assert block_runner.replay(output) == {"replay": "matched", "attempts": 24, "model_calls": 0}
+
+
+def test_live_backend_blocks_replay_from_recorded_responses(tmp_path):
+    from openend.backends import Proposal
+
+    class StubLocal(block_runner.Offline):
+        def identity(self):
+            return {
+                "kind": "local",
+                "model": "synthetic-fixture",
+                "model_digest": "fixture",
+                "options": {"num_ctx": self.context},
+            }
+
+        def generate(self, system, prompt, schema, seed):
+            response = super().generate(system, prompt, schema, seed)
+            return Proposal(
+                response.text,
+                {"total_tokens": 5},
+                {"model": "synthetic-fixture@fixture", "request_sent": True},
+            )
+
+    plan = {
+        "master_seed": 812,
+        "blocks": 2,
+        "search": {**block_runner.PLAN["search"], "calls": 2, "per_family": 1},
+    }
+    out = tmp_path / "live"
+    protocol = tmp_path / "protocol.md"
+    protocol.write_text("Fixture-only protocol")
+    block_runner.run(out, ROOT, plan, backend=StubLocal(), protocol=protocol)
+    assert json.loads((out / "run_manifest.json").read_text())["experiment_kind"] == "development-blocks-live-v1"
+    assert (out / "protocol.md").read_text() == "Fixture-only protocol"
+    assert block_runner.replay(out) == {"replay": "matched", "attempts": 16, "model_calls": 0}
