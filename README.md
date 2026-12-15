@@ -27,6 +27,18 @@ Details: [utility trial](docs/utility-runner-v1-results.md), [blocks](docs/devel
 [representation](docs/representation-v2-results.md), [proposal diagnostic](docs/parent-opportunity-v1-results.md), [operator comparison](docs/operator-comparison-v1-results.md), [coordinated sketches](docs/coordinated-sketch-v1-results.md),
 [fidelity](docs/baseline-fidelity-v4.md), [research log](docs/research-log.md).
 
+## Offline interview demo
+
+From the repository root, with Python 3.11–3.13 and no dependencies or credentials:
+
+```bash
+PYTHONPATH=src python -m openend interview-demo --output results/raw/interview-demo
+```
+
+The command runs the paired study, verifies replay, and prints a concise JSON summary.
+See the [interview walkthrough](docs/interview-demo.md) for PowerShell, expected outputs, and
+how to explain the null result without overstating it. Pick a new output directory each run.
+
 ## Run development checks without virtualization
 
 Python 3.11–3.13 is supported. The original `.venv` pointed to a removed Python 3.11

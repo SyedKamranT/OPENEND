@@ -33,6 +33,11 @@ def main():
     verify.add_argument("output", type=Path)
     replay = sub.add_parser("replay", help="Recompute saved candidate scores without model calls")
     replay.add_argument("output", type=Path)
+    demo = sub.add_parser(
+        "interview-demo", help="Run and verify the paired offline bin-packing experiment"
+    )
+    demo.add_argument("--output", type=Path, required=True, help="New directory for run artifacts")
+    demo.add_argument("--root", type=Path, default=Path.cwd(), help="OPENEND checkout root")
     report = sub.add_parser("report", help="Write a descriptive Markdown report from saved results")
     report.add_argument("run", type=Path)
     report.add_argument("--output", type=Path, required=True)
@@ -54,6 +59,14 @@ def main():
         print(json.dumps(verify_artifacts(args.output), indent=2))
     elif args.command == "replay":
         print(json.dumps(replay_study(args.output), indent=2))
+    elif args.command == "interview-demo":
+        from .interview_demo import interview_demo
+
+        try:
+            summary = interview_demo(args.output, args.root)
+        except (OSError, ValueError) as error:
+            parser.exit(2, f"openend interview-demo: {error}\n")
+        print(json.dumps(summary, indent=2))
     elif args.command == "report":
         from .report import render_report
 
