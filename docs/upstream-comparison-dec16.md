@@ -1,0 +1,19 @@
+# OPENEND upstream comparison and first engineering change
+
+Reviewed December 16, 2026. Sources are research papers and authors' repositories; these are not matched runs against OPENEND.
+
+| Reference | What works better there | What OPENEND should retain or borrow |
+| --- | --- | --- |
+| Google DeepMind FunSearch ([paper](https://www.nature.com/articles/s41586-023-06924-6), [repo](https://github.com/google-deepmind/funsearch), [program database](https://github.com/google-deepmind/funsearch/blob/main/implementation/programs_database.py)) | Direct online bin-packing comparison and shipped evaluation data; islands and per-test score signatures are a stronger external search baseline than our internal uniform arm. | Keep track of candidate identity and per-instance scores. FunSearch clusters by scores; that is not proof of behavior equivalence and not the cache proposed here. |
+| Google DeepMind AlphaEvolve ([paper](https://arxiv.org/abs/2506.13131), [repo](https://github.com/google-deepmind/alphaevolve)) | Broader program search and independent verification artifacts; public source is a minimal local-evaluation implementation, not grounds for a full native performance claim. | Treat proposal and verification as separate services; borrow the discipline of verifiable artifacts, not native model-generated execution. |
+| OpenAI Evolution through Large Models ([paper](https://arxiv.org/abs/2206.08896), [CarperAI OpenELM implementation](https://github.com/carperai/OpenELM)) | Treats language model mutation as an explicit component within quality-diversity search. Relevant to proposal quality, less direct as an online packing baseline. | Judge the proposal operator independently of the parent sampler. Do not import its execution environment. |
+| EoH ([ICML paper](https://proceedings.mlr.press/v235/liu24bs.html), [repo and online bin-packing example](https://github.com/FeiLiu36/EoH)) | Direct domain baseline; broader evolutionary prompting and representation choices. | Keep the existing fidelity gaps explicit. An adapted bounded-JSON comparison is not a native reproduction. |
+| BehaveSim ([ICLR paper](https://proceedings.iclr.cc/paper_files/paper/2026/hash/8f20f29c3ce35c6f500d2cd0d45e9556-Abstract-Conference.html), [repo](https://github.com/RayZhhh/behavesim)) | Measures intermediate execution trajectories, which reveal distinctions missed by a fixed probe panel or final scores. | Useful future check of behavioral coverage. Do not conflate differing trajectories with scientific novelty or treat matching probes as exact identity. |
+
+| OpenEvolve (community [repo](https://github.com/algorithmicsuperintelligence/openevolve), [evaluator configuration](https://github.com/algorithmicsuperintelligence/openevolve/blob/main/docs/configuration.md)) | Makes evaluation cost an explicit design choice via a staged evaluator. | First remove work we can prove is redundant. Early rejection can change selection and needs a separate study. |
+
+## One change for this pass
+
+**Reuse deterministic scores only for exact canonical expressions on the same fixed training suite.** The live experiments showed repeated expressions, yet the utility runner can score each occurrence again. This is an OPENEND adaptation, not a claim that any cited system uses this cache. Preserve every attempt, score, budget, parent choice, archive update and selection; do not skip proposals, alter the public benchmark, or merge approximate equivalents. Never reuse across training and development datasets.
+
+Acceptance: measure actual evaluator invocations with caching off and on on identical inputs; require byte-identical event journals and identical selected outputs. The guarantee is limited to avoiding a second full evaluator execution on an exact cache hit. This does not guarantee wall-clock gains on all inputs, better bin packing, or broader scientific claims.
