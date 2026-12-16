@@ -71,7 +71,7 @@ def snapshot(state):
     }
 
 
-def condition(config, backend, seed, arm, train, journal):
+def condition(config, backend, seed, arm, train, journal, *, score_policy=None):
     validate_config(config)
     if (
         arm not in ("uniform", "reference_weighted")
@@ -79,7 +79,11 @@ def condition(config, backend, seed, arm, train, journal):
         or any(not x.instance_id.startswith("train/") for x in train)
     ):
         raise ValueError("invalid arm or training data")
-    state = UtilityState([(name, p, evaluate(p, train)) for name, p in REFERENCES.items()])
+    if score_policy is None:
+        def score_policy(policy):
+            return evaluate(policy, train)
+
+    state = UtilityState([(name, p, score_policy(p)) for name, p in REFERENCES.items()])
     selection_rng, model_rng = random.Random(seed + 111), random.Random(seed + 222)
     identity = backend.identity()
     expected_model = identity["model"] + "@" + identity["model_digest"]
@@ -146,7 +150,7 @@ def condition(config, backend, seed, arm, train, journal):
             except (ValueError, TypeError, RecursionError):
                 event["status"] = "invalid_policy"
             else:
-                score = evaluate(policy, train)
+                score = score_policy(policy)
                 event.update(
                     policy=policy.to_object(), training=score, valid_ordinal=state.generated_count
                 )
@@ -190,13 +194,26 @@ class Offline:
         )
 
 
-def execute(config, backend, train, journal):
+def execute(config, backend, train, journal, *, memoize=True):
+    # A new cache per execute means no score reuse across suites or blocks.
+    # Key by the full canonical expression, not a digest, probes, or equivalence.
+    cache = {}
+
+    def score_policy(policy):
+        key = canonical(policy.to_object())
+        if key not in cache:
+            cache[key] = evaluate(policy, train)
+        return cache[key]
+
     runs = []
     for seed in config["seeds"]:
         arms = ["uniform", "reference_weighted"]
         random.Random(seed + 909).shuffle(arms)
         for arm in arms:
-            result = condition(config, backend, seed, arm, train, journal)
+            result = condition(
+                config, backend, seed, arm, train, journal,
+                score_policy=score_policy if memoize else None,
+            )
             runs.append(result)
             if result["stop"] in FATAL:
                 return runs
