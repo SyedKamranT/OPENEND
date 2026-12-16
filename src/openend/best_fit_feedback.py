@@ -17,7 +17,7 @@ DIGEST = "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668"
 PARENT = REFERENCES["best_fit"]
 
 
-def trace(train):
+def trace(train, *, alternative=False):
     """Choose by descending gap, then ascending stable ID; show chosen-bin residuals."""
     candidates = []
     for instance in train:
@@ -25,8 +25,17 @@ def trace(train):
         candidates.append((bins - instance.lower_bound,
                            instance.instance_id, instance, assignments))
     gap, _, instance, assignments = min(candidates, key=lambda x: (-x[0], x[1]))
-    remaining, decisions, last_new = [], [], 0
+    remaining, decisions, alternatives, last_new = [], [], [], 0
     for i, (item, bin_id) in enumerate(zip(instance.items, assignments, strict=True)):
+        if alternative:
+            next_bin = min(
+                ((residual, index) for index, residual in enumerate(remaining)
+                 if index != bin_id and residual >= item),
+                default=None,
+            )
+            alternatives.append(
+                None if next_bin is None else {"bin": next_bin[1], "residual_before": next_bin[0]}
+            )
         opened = bin_id == len(remaining)
         if opened:
             remaining.append(instance.capacity)
@@ -34,21 +43,28 @@ def trace(train):
         before = remaining[bin_id]
         remaining[bin_id] -= item
         decisions.append([i, item, bin_id, before, remaining[bin_id], opened])
-    return {"stream_id": instance.instance_id, "lower_bound": instance.lower_bound,
+    record = {"stream_id": instance.instance_id, "lower_bound": instance.lower_bound,
             "bins_used": len(remaining), "gap": gap,
             "columns": ["position", "item", "bin", "chosen_residual_before",
                         "chosen_residual_after", "new_bin"],
             "decisions": decisions[max(0, last_new - 19):last_new + 1]}
+    if alternative:
+        record["next_best_feasible_existing_bin"] = alternatives[max(0, last_new - 19):last_new + 1]
+    return record
 
 
-def schedule():
+def schedule(seeds=SEEDS, arms=('original', 'feedback')):
     for block in range(2):
-        for i, seed in enumerate(SEEDS):
-            for arm in (("original", "feedback") if i % 2 == 0 else ("feedback", "original")):
+        for i, seed in enumerate(seeds):
+            for arm in (arms if i % 2 == 0 else arms[::-1]):
                 yield block, seed, arm
 
 
-def run(output, root, *, backend=None):
+def run(output, root, *, backend=None, master=MASTER, seeds=SEEDS,
+        arms=("original", "feedback"), trace_builder=None,
+        protocol_path="docs/next-experiment-best-fit-feedback.md"):
+    if trace_builder is None:
+        trace_builder = lambda train, arm: trace(train) if arm == "feedback" else None
     output.mkdir(mode=0o700, parents=True, exist_ok=False)
     identity = None
     manifest = {"status": "initializing", "requested_model": MODEL, "digest": DIGEST}
@@ -60,19 +76,20 @@ def run(output, root, *, backend=None):
             raise ValueError("planned local model digest mismatch")
         source = source_manifest(root)
         snapshot_source(root, source, output / "source.zip")
-        protocol = root / "docs/next-experiment-best-fit-feedback.md"
+        protocol = root / protocol_path
         (output / "protocol.md").write_bytes(protocol.read_bytes())
-        train = {b: suite(MASTER, b, "train", 12) for b in range(2)}
+        train = {b: suite(master, b, "train", 12) for b in range(2)}
         baselines = {b: evaluate(PARENT, s)["total_bins"] for b, s in train.items()}
         schema = policy_schema()
         plan = []
-        for block, seed, arm in schedule():
+        for block, seed, arm in schedule(seeds, arms):
             base = canonical({"parent": PARENT.to_object(), "objective": "minimize_total_training_bins",
                               "training_total_bins": baselines[block]})
             prompt = base
-            if arm == "feedback":
+            supplied_trace = trace_builder(train[block], arm)
+            if supplied_trace is not None:
                 prompt += ("\nTraining-only Best Fit trace. The lower bound is not "
-                           "necessarily attainable. " + canonical(trace(train[block])))
+                           "necessarily attainable. " + canonical(supplied_trace))
             if len((SYSTEM + prompt).encode()) + 1024 > backend.context:
                 raise ValueError("frozen prompt exceeds conservative context reservation")
             plan.append({"block": block, "seed": seed, "arm": arm, "system": SYSTEM,
@@ -109,12 +126,12 @@ def run(output, root, *, backend=None):
             raise RuntimeError("terminal failure; raw evidence retained and no development scoring")
         write_json(output / "frozen.json", [
             {"block": b, "arm": arm, "policy": wins.get((b, arm), (None, PARENT))[1].to_object()}
-            for b in range(2) for arm in ("original", "feedback")
+            for b in range(2) for arm in arms
         ])
         result = []
         for b in range(2):
-            development = suite(MASTER, b, "development_eval", 12)
-            for arm in ("original", "feedback"):
+            development = suite(master, b, "development_eval", 12)
+            for arm in arms:
                 score, policy, seed = wins.get((b, arm), (baselines[b], PARENT, None))
                 selected = [r for r in rows if (r["block"], r["arm"]) == (b, arm)]
                 result.append({"block": b, "arm": arm, "attempts": len(selected),
