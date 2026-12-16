@@ -1,0 +1,9 @@
+# Residual-reservation hinge: December 16, 2026
+
+The [frozen protocol](protocol-residual-hinge-v1.md) evaluated 24 bounded JSON scoring rules that penalize small leftover gaps plus three reference controls. It used a separate preflight and two fresh synthetic outcome blocks in the existing families. No LLM was called.
+
+**The rules did change decisions.** All 24 differed from Best Fit on the eight preflight streams, with 31–335 of 480 opened-order bin IDs differing. This trajectory metric can include downstream effects after an early divergent placement. A separate [same-state audit](../scripts/audit_residual_hinge_rankings.py) enumerated 4,950 unequal integer gap pairs for each rule, testing both bin orders to distinguish strict reversals from ties. Every rule had strict reversals (13–1,753 per rule). All 12 no-bonus rules sometimes rejected an exact fit in favor of a larger gap; none of the 12 exact-fit-bonus rules did. These pairs are admissible, not a representative workload or independent observations.
+
+**Different decisions did not improve packing here.** Zero of 24 rules beat Best Fit on either training block. Best Fit used 1,466 and 1,465 bins; the best candidate used 1,467 in each block. Both frozen selections were Best Fit and used 1,444 and 1,447 bins on development, identical to the strongest aggregate reference and with no family regression. Neither passed the locked 1% improvement / 5% family screen. Exact replay and six focused tests passed. The experiment does not establish equivalence or generalize to all residual-aware rules.
+
+[FunSearch](https://www.nature.com/articles/s41586-023-06924-6) already evolves per-bin priority functions, and [Harmonic-family methods](https://arxiv.org/abs/1511.00876) provide a separate size-class approach. This is a scoped diagnostic, not a novelty claim or a native result against either reference.

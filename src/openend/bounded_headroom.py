@@ -43,20 +43,30 @@ def measure(entry, instances):
     return {**entry, "bins": result["total_bins"], "family_bins": result["family_bins"]}
 
 
-def run(output, root):
+def run(output, root, *, entries=None, master=MASTER, protocol=PROTOCOL, behavior_gate=None):
     output.mkdir(mode=0o700, parents=True, exist_ok=False)
-    entries = registry()
+    entries = registry() if entries is None else entries
     write_json(output / "registry.json", entries)
     source = source_manifest(root)
     snapshot_source(root, source, output / "source.zip")
-    (output / "protocol.md").write_bytes((root / PROTOCOL).read_bytes())
+    (output / "protocol.md").write_bytes((root / protocol).read_bytes())
     frozen_inputs = {f: file_hash(output / f) for f in ("registry.json", "source.zip", "protocol.md")}
     write_json(output / "manifest.json", {"status": "prepared", "frozen_inputs": frozen_inputs})
+    artifact_names = FILE_SET
+    if behavior_gate is not None:
+        behavior = behavior_gate(entries)
+        write_json(output / "behavior.json", behavior)
+        artifact_names = artifact_names | {"behavior.json"}
+        frozen_inputs["behavior.json"] = file_hash(output / "behavior.json")
+        write_json(output / "manifest.json", {"status": "behavior_checked",
+                                               "frozen_inputs": frozen_inputs})
+        if not behavior["any_disagreement"]:
+            raise ValueError("No probe disagreement; no outcome suite was loaded")
     training, frozen = [], []
     for block in range(2):
-        train = suite(MASTER, block, "train", 12)
+        train = suite(master, block, "train", 12)
         scores = [measure(entry, train) for entry in entries]
-        training.append({"block": block, "suite": record(MASTER, block, "train", 12), "scores": scores})
+        training.append({"block": block, "suite": record(master, block, "train", 12), "scores": scores})
         frozen.append({"block": block, "selected": select(scores)})
     write_json(output / "training.json", training)
     write_json(output / "frozen.json", frozen)
@@ -65,7 +75,7 @@ def run(output, root):
     write_json(output / "manifest.json", {"status": "selected", "frozen_inputs": frozen_inputs})
     dev_records, summaries = [], []
     for block in range(2):
-        instances = suite(MASTER, block, "development_eval", 12)
+        instances = suite(master, block, "development_eval", 12)
         controls = [measure(e, instances) for e in entries if e["role"] == "reference"]
         selected = measure(frozen[block]["selected"], instances)
         training_rows = training[block]["scores"]
@@ -89,7 +99,7 @@ def run(output, root):
             "development_screen_pass": successful(
                 {"total_bins": selected["bins"], "family_bins": selected["family_bins"]}, dev_refs),
         })
-        dev_records.append({"block": block, "suite": record(MASTER, block, "development_eval", 12),
+        dev_records.append({"block": block, "suite": record(master, block, "development_eval", 12),
                             "controls": controls, "selected": selected})
     write_json(output / "development.json", dev_records)
     result = {"candidate_count": sum(r["role"] == "candidate" for r in entries),
@@ -97,18 +107,18 @@ def run(output, root):
     write_json(output / "result.json", result)
     write_json(output / "manifest.json",
                {"status": "completed", "frozen_inputs": frozen_inputs, "registry_digest": digest(entries),
-                "artifacts": {f: file_hash(output / f) for f in sorted(FILE_SET)}})
+                "artifacts": {f: file_hash(output / f) for f in sorted(artifact_names)}})
     return result
 
 
-def replay(previous, output, root):
+def replay(previous, output, root, *, runner=run, expected_files=FILE_SET):
     manifest = json.loads((previous / "manifest.json").read_text())
-    if (manifest["status"] != "completed" or set(manifest["artifacts"]) != FILE_SET
+    if (manifest["status"] != "completed" or set(manifest["artifacts"]) != expected_files
             or any(file_hash(previous / k) != v for k, v in manifest["artifacts"].items())):
         raise ValueError("Saved run is not complete and intact")
-    run(output, root)
+    runner(output, root)
     if any((previous / name).read_bytes() != (output / name).read_bytes()
-           for name in FILE_SET - {"source.zip"}):
+           for name in expected_files - {"source.zip"}):
         raise ValueError("Deterministic benchmark replay mismatch")
     return {"replay": "matched", "model_calls": 0}
 
