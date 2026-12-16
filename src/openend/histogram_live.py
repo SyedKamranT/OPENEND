@@ -96,11 +96,11 @@ def pack(instance, weights, active=True):
     return check_certificate(instance, path), path
 
 
-def instances(role, n):
+def instances(role, n, *, domain=DOMAIN):
     for maxi, cap in WORKLOADS:
         family = f"u-{maxi}-{cap}"
         for seed in range(n):
-            rng = rng_for(DOMAIN, role, family, seed)
+            rng = rng_for(domain, role, family, seed)
             data = tuple(rng.randint(1, maxi) for _ in range(1000))
             for length in (300, 1000):
                 yield Instance(f"{role}/{family}/{seed}/{length}", family, cap, data[:length])
@@ -124,9 +124,9 @@ def refs(suite):
     }
 
 
-def run(out, prior=None):
+def run(out, prior=None, *, domain=DOMAIN):
     out.mkdir(exist_ok=False)
-    probe = tuple(instances("behavior_probe", 1))[0]
+    probe = tuple(instances("behavior_probe", 1, domain=domain))[0]
     if pack(probe, (0, 0, 16))[1] == pack(probe, (0, 0, 16), False)[1]:
         raise ValueError("feature-positive control did not change placement")
     if pack(probe, (0, 0, 0)) != reference_pack("best_fit", probe):
@@ -157,7 +157,7 @@ def run(out, prior=None):
             journal.write(json.dumps(row) + "\n")
             journal.flush()
     write_json(out / "responses.json", {"model": model, "attempts": attempts})
-    train = tuple(instances("train", 8))
+    train = tuple(instances("train", 8, domain=domain))
     train_refs = refs(train)
     base = min(train_refs, key=lambda key: train_refs[key]["bins"])
     picks = {arm: {"fallback": base, **train_refs[base]} for arm in ("full", "masked")}
@@ -184,7 +184,7 @@ def run(out, prior=None):
     frozen = {"picks": picks, "train_reference": base, "train_references": train_refs,
               "train_sha256": digest([i.items for i in train]), "responses_sha256": digest(attempts)}
     write_json(out / "frozen.json", frozen)
-    evaluate = tuple(instances("fresh_dev", 16))
+    evaluate = tuple(instances("fresh_dev", 16, domain=domain))
     controls = refs(evaluate)
     best = min(controls, key=lambda key: controls[key]["bins"])
     scores = {}
