@@ -1,0 +1,100 @@
+{
+  "blocks": [
+    {
+      "best_fit": 772,
+      "cases": 12,
+      "native": 761,
+      "native_early_opens": 233,
+      "native_restricted_count_differences": 8,
+      "restricted": 775
+    },
+    {
+      "best_fit": 775,
+      "cases": 12,
+      "native": 766,
+      "native_early_opens": 218,
+      "native_restricted_count_differences": 7,
+      "restricted": 775
+    },
+    {
+      "best_fit": 783,
+      "cases": 12,
+      "native": 765,
+      "native_early_opens": 237,
+      "native_restricted_count_differences": 11,
+      "restricted": 784
+    },
+    {
+      "best_fit": 780,
+      "cases": 12,
+      "native": 766,
+      "native_early_opens": 244,
+      "native_restricted_count_differences": 8,
+      "restricted": 778
+    },
+    {
+      "best_fit": 785,
+      "cases": 12,
+      "native": 774,
+      "native_early_opens": 232,
+      "native_restricted_count_differences": 9,
+      "restricted": 785
+    },
+    {
+      "best_fit": 784,
+      "cases": 12,
+      "native": 768,
+      "native_early_opens": 237,
+      "native_restricted_count_differences": 11,
+      "restricted": 786
+    },
+    {
+      "best_fit": 780,
+      "cases": 12,
+      "native": 768,
+      "native_early_opens": 223,
+      "native_restricted_count_differences": 10,
+      "restricted": 783
+    },
+    {
+      "best_fit": 777,
+      "cases": 12,
+      "native": 768,
+      "native_early_opens": 254,
+      "native_restricted_count_differences": 10,
+      "restricted": 780
+    }
+  ],
+  "families": {
+    "pairs": {
+      "best_fit": 3131,
+      "cases": 48,
+      "native": 3118,
+      "native_early_opens": 323,
+      "native_restricted_count_differences": 27,
+      "restricted": 3141
+    },
+    "triplets": {
+      "best_fit": 3105,
+      "cases": 48,
+      "native": 3018,
+      "native_early_opens": 1555,
+      "native_restricted_count_differences": 47,
+      "restricted": 3105
+    }
+  },
+  "model_calls": 0,
+  "notebook_sha256": "eec45846a8661722addbb856179327cf2ede0bc502e32be4ad58a6ac54e0aca6",
+  "overall": {
+    "best_fit": 6236,
+    "cases": 96,
+    "native": 6136,
+    "native_early_opens": 1878,
+    "native_restricted_count_differences": 74,
+    "restricted": 6246
+  },
+  "passes_locked_screen": false,
+  "scope": "public_calibration_transfer_only",
+  "suite_sha256": "66f49a7150cbc902d30fafc86b85a40d228ee808be86797d3e21a55c81fc3ca9",
+  "target_max_bins": 6173
+}
