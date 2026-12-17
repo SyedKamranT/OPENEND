@@ -1,0 +1,234 @@
+{
+  "blocks": [
+    {
+      "bins": {
+        "best_fit": 772,
+        "first_fit": 785,
+        "fixed_blend": 773,
+        "restricted_ss": 786,
+        "worst_fit": 838
+      },
+      "cases": 12,
+      "offline_headroom": 52,
+      "offline_optimum": 720,
+      "target_max_bins": 764,
+      "target_status": "NOT RULED OUT"
+    },
+    {
+      "bins": {
+        "best_fit": 775,
+        "first_fit": 784,
+        "fixed_blend": 775,
+        "restricted_ss": 783,
+        "worst_fit": 832
+      },
+      "cases": 12,
+      "offline_headroom": 55,
+      "offline_optimum": 720,
+      "target_max_bins": 767,
+      "target_status": "NOT RULED OUT"
+    },
+    {
+      "bins": {
+        "best_fit": 783,
+        "first_fit": 791,
+        "fixed_blend": 784,
+        "restricted_ss": 788,
+        "worst_fit": 838
+      },
+      "cases": 12,
+      "offline_headroom": 63,
+      "offline_optimum": 720,
+      "target_max_bins": 775,
+      "target_status": "NOT RULED OUT"
+    },
+    {
+      "bins": {
+        "best_fit": 780,
+        "first_fit": 785,
+        "fixed_blend": 780,
+        "restricted_ss": 787,
+        "worst_fit": 836
+      },
+      "cases": 12,
+      "offline_headroom": 60,
+      "offline_optimum": 720,
+      "target_max_bins": 772,
+      "target_status": "NOT RULED OUT"
+    },
+    {
+      "bins": {
+        "best_fit": 785,
+        "first_fit": 792,
+        "fixed_blend": 785,
+        "restricted_ss": 793,
+        "worst_fit": 846
+      },
+      "cases": 12,
+      "offline_headroom": 65,
+      "offline_optimum": 720,
+      "target_max_bins": 777,
+      "target_status": "NOT RULED OUT"
+    },
+    {
+      "bins": {
+        "best_fit": 784,
+        "first_fit": 790,
+        "fixed_blend": 785,
+        "restricted_ss": 795,
+        "worst_fit": 834
+      },
+      "cases": 12,
+      "offline_headroom": 64,
+      "offline_optimum": 720,
+      "target_max_bins": 776,
+      "target_status": "NOT RULED OUT"
+    },
+    {
+      "bins": {
+        "best_fit": 780,
+        "first_fit": 786,
+        "fixed_blend": 780,
+        "restricted_ss": 793,
+        "worst_fit": 836
+      },
+      "cases": 12,
+      "offline_headroom": 60,
+      "offline_optimum": 720,
+      "target_max_bins": 772,
+      "target_status": "NOT RULED OUT"
+    },
+    {
+      "bins": {
+        "best_fit": 777,
+        "first_fit": 788,
+        "fixed_blend": 778,
+        "restricted_ss": 784,
+        "worst_fit": 830
+      },
+      "cases": 12,
+      "offline_headroom": 57,
+      "offline_optimum": 720,
+      "target_max_bins": 769,
+      "target_status": "NOT RULED OUT"
+    }
+  ],
+  "families": {
+    "pairs": {
+      "bins": {
+        "best_fit": 3131,
+        "first_fit": 3190,
+        "fixed_blend": 3134,
+        "restricted_ss": 3190,
+        "worst_fit": 3476
+      },
+      "cases": 48,
+      "offline_headroom": 251,
+      "offline_optimum": 2880,
+      "target_max_bins": 3099,
+      "target_status": "NOT RULED OUT"
+    },
+    "triplets": {
+      "bins": {
+        "best_fit": 3105,
+        "first_fit": 3111,
+        "fixed_blend": 3106,
+        "restricted_ss": 3119,
+        "worst_fit": 3214
+      },
+      "cases": 48,
+      "offline_headroom": 225,
+      "offline_optimum": 2880,
+      "target_max_bins": 3073,
+      "target_status": "NOT RULED OUT"
+    }
+  },
+  "model_calls": 0,
+  "overall": {
+    "bins": {
+      "best_fit": 6236,
+      "first_fit": 6301,
+      "fixed_blend": 6240,
+      "restricted_ss": 6309,
+      "worst_fit": 6690
+    },
+    "cases": 96,
+    "offline_headroom": 476,
+    "offline_optimum": 5760,
+    "target_max_bins": 6173,
+    "target_status": "NOT RULED OUT"
+  },
+  "protocol": "openend-constructive-headroom-v1",
+  "reference": "best_fit",
+  "roomier": true,
+  "scope": "public_calibration_only",
+  "separate_positive_controls": [
+    {
+      "items": [
+        4,
+        7,
+        2,
+        4,
+        3
+      ],
+      "references": {
+        "best_fit": 3,
+        "first_fit": 2,
+        "fixed_blend": 3,
+        "restricted_ss": 3,
+        "worst_fit": 2
+      },
+      "witness": 2
+    },
+    {
+      "items": [
+        7,
+        4,
+        2,
+        4,
+        3
+      ],
+      "references": {
+        "best_fit": 3,
+        "first_fit": 3,
+        "fixed_blend": 3,
+        "restricted_ss": 3,
+        "worst_fit": 2
+      },
+      "witness": 2
+    },
+    {
+      "items": [
+        4,
+        7,
+        3,
+        6
+      ],
+      "references": {
+        "best_fit": 2,
+        "first_fit": 3,
+        "fixed_blend": 2,
+        "restricted_ss": 2,
+        "worst_fit": 3
+      },
+      "witness": 2
+    },
+    {
+      "items": [
+        7,
+        4,
+        3,
+        6
+      ],
+      "references": {
+        "best_fit": 2,
+        "first_fit": 2,
+        "fixed_blend": 2,
+        "restricted_ss": 2,
+        "worst_fit": 3
+      },
+      "witness": 2
+    }
+  ],
+  "suite_and_witness_sha256": "66f49a7150cbc902d30fafc86b85a40d228ee808be86797d3e21a55c81fc3ca9"
+}
