@@ -1,0 +1,394 @@
+{
+  "source": "https://github.com/google-deepmind/funsearch/blob/cc53f274237d7ab05c19df939edbc1f9616a7c19/bin_packing/bin_packing.ipynb",
+  "notebook_git_blob": "ca20ad3bebe330b88c8120a143c53e36876d5fe3",
+  "notebook_sha256": "eec45846a8661722addbb856179327cf2ede0bc502e32be4ad58a6ac54e0aca6",
+  "numpy": "2.3.5",
+  "results": {
+    "OR3": {
+      "rows": {
+        "u500_00": {
+          "best_fit": {
+            "bins": 211,
+            "early_opens": 0
+          },
+          "native": {
+            "bins": 204,
+            "early_opens": 46
+          },
+          "restricted": {
+            "bins": 208,
+            "early_opens": 0
+          }
+        },
+        "u500_01": {
+          "best_fit": {
+            "bins": 212,
+            "early_opens": 0
+          },
+          "native": {
+            "bins": 208,
+            "early_opens": 51
+          },
+          "restricted": {
+            "bins": 212,
+            "early_opens": 0
+          }
+        },
+        "u500_02": {
+          "best_fit": {
+            "bins": 213,
+            "early_opens": 0
+          },
+          "native": {
+            "bins": 206,
+            "early_opens": 41
+          },
+          "restricted": {
+            "bins": 209,
+            "early_opens": 0
+          }
+        },
+        "u500_03": {
+          "best_fit": {
+            "bins": 215,
+            "early_opens": 0
+          },
+          "native": {
+            "bins": 212,
+            "early_opens": 59
+          },
+          "restricted": {
+            "bins": 213,
+            "early_opens": 0
+          }
+        },
+        "u500_04": {
+          "best_fit": {
+            "bins": 218,
+            "early_opens": 0
+          },
+          "native": {
+            "bins": 213,
+            "early_opens": 40
+          },
+          "restricted": {
+            "bins": 216,
+            "early_opens": 0
+          }
+        },
+        "u500_05": {
+          "best_fit": {
+            "bins": 218,
+            "early_opens": 0
+          },
+          "native": {
+            "bins": 213,
+            "early_opens": 34
+          },
+          "restricted": {
+            "bins": 214,
+            "early_opens": 0
+          }
+        },
+        "u500_06": {
+          "best_fit": {
+            "bins": 217,
+            "early_opens": 0
+          },
+          "native": {
+            "bins": 217,
+            "early_opens": 45
+          },
+          "restricted": {
+            "bins": 218,
+            "early_opens": 0
+          }
+        },
+        "u500_07": {
+          "best_fit": {
+            "bins": 216,
+            "early_opens": 0
+          },
+          "native": {
+            "bins": 212,
+            "early_opens": 47
+          },
+          "restricted": {
+            "bins": 215,
+            "early_opens": 0
+          }
+        },
+        "u500_08": {
+          "best_fit": {
+            "bins": 207,
+            "early_opens": 0
+          },
+          "native": {
+            "bins": 202,
+            "early_opens": 46
+          },
+          "restricted": {
+            "bins": 204,
+            "early_opens": 0
+          }
+        },
+        "u500_09": {
+          "best_fit": {
+            "bins": 212,
+            "early_opens": 0
+          },
+          "native": {
+            "bins": 207,
+            "early_opens": 53
+          },
+          "restricted": {
+            "bins": 211,
+            "early_opens": 0
+          }
+        },
+        "u500_10": {
+          "best_fit": {
+            "bins": 209,
+            "early_opens": 0
+          },
+          "native": {
+            "bins": 204,
+            "early_opens": 53
+          },
+          "restricted": {
+            "bins": 207,
+            "early_opens": 0
+          }
+        },
+        "u500_11": {
+          "best_fit": {
+            "bins": 212,
+            "early_opens": 0
+          },
+          "native": {
+            "bins": 207,
+            "early_opens": 55
+          },
+          "restricted": {
+            "bins": 208,
+            "early_opens": 0
+          }
+        },
+        "u500_12": {
+          "best_fit": {
+            "bins": 210,
+            "early_opens": 0
+          },
+          "native": {
+            "bins": 205,
+            "early_opens": 49
+          },
+          "restricted": {
+            "bins": 208,
+            "early_opens": 0
+          }
+        },
+        "u500_13": {
+          "best_fit": {
+            "bins": 207,
+            "early_opens": 0
+          },
+          "native": {
+            "bins": 201,
+            "early_opens": 45
+          },
+          "restricted": {
+            "bins": 203,
+            "early_opens": 0
+          }
+        },
+        "u500_14": {
+          "best_fit": {
+            "bins": 215,
+            "early_opens": 0
+          },
+          "native": {
+            "bins": 210,
+            "early_opens": 40
+          },
+          "restricted": {
+            "bins": 213,
+            "early_opens": 0
+          }
+        },
+        "u500_15": {
+          "best_fit": {
+            "bins": 211,
+            "early_opens": 0
+          },
+          "native": {
+            "bins": 208,
+            "early_opens": 52
+          },
+          "restricted": {
+            "bins": 210,
+            "early_opens": 0
+          }
+        },
+        "u500_16": {
+          "best_fit": {
+            "bins": 211,
+            "early_opens": 0
+          },
+          "native": {
+            "bins": 207,
+            "early_opens": 51
+          },
+          "restricted": {
+            "bins": 208,
+            "early_opens": 0
+          }
+        },
+        "u500_17": {
+          "best_fit": {
+            "bins": 207,
+            "early_opens": 0
+          },
+          "native": {
+            "bins": 203,
+            "early_opens": 42
+          },
+          "restricted": {
+            "bins": 205,
+            "early_opens": 0
+          }
+        },
+        "u500_18": {
+          "best_fit": {
+            "bins": 213,
+            "early_opens": 0
+          },
+          "native": {
+            "bins": 208,
+            "early_opens": 50
+          },
+          "restricted": {
+            "bins": 209,
+            "early_opens": 0
+          }
+        },
+        "u500_19": {
+          "best_fit": {
+            "bins": 206,
+            "early_opens": 0
+          },
+          "native": {
+            "bins": 202,
+            "early_opens": 46
+          },
+          "restricted": {
+            "bins": 205,
+            "early_opens": 0
+          }
+        }
+      },
+      "totals": {
+        "best_fit": {
+          "bins": 4240,
+          "early_opens": 0
+        },
+        "native": {
+          "bins": 4149,
+          "early_opens": 945
+        },
+        "restricted": {
+          "bins": 4196,
+          "early_opens": 0
+        }
+      }
+    },
+    "Weibull 5k": {
+      "rows": {
+        "test_0": {
+          "best_fit": {
+            "bins": 2094,
+            "early_opens": 0
+          },
+          "native": {
+            "bins": 2019,
+            "early_opens": 1643
+          },
+          "restricted": {
+            "bins": 2092,
+            "early_opens": 0
+          }
+        },
+        "test_1": {
+          "best_fit": {
+            "bins": 2059,
+            "early_opens": 0
+          },
+          "native": {
+            "bins": 2002,
+            "early_opens": 1689
+          },
+          "restricted": {
+            "bins": 2061,
+            "early_opens": 0
+          }
+        },
+        "test_2": {
+          "best_fit": {
+            "bins": 2057,
+            "early_opens": 0
+          },
+          "native": {
+            "bins": 1992,
+            "early_opens": 1745
+          },
+          "restricted": {
+            "bins": 2067,
+            "early_opens": 0
+          }
+        },
+        "test_3": {
+          "best_fit": {
+            "bins": 2067,
+            "early_opens": 0
+          },
+          "native": {
+            "bins": 2000,
+            "early_opens": 1680
+          },
+          "restricted": {
+            "bins": 2062,
+            "early_opens": 0
+          }
+        },
+        "test_4": {
+          "best_fit": {
+            "bins": 2058,
+            "early_opens": 0
+          },
+          "native": {
+            "bins": 1994,
+            "early_opens": 1726
+          },
+          "restricted": {
+            "bins": 2062,
+            "early_opens": 0
+          }
+        }
+      },
+      "totals": {
+        "best_fit": {
+          "bins": 10335,
+          "early_opens": 0
+        },
+        "native": {
+          "bins": 10007,
+          "early_opens": 8483
+        },
+        "restricted": {
+          "bins": 10344,
+          "early_opens": 0
+        }
+      }
+    }
+  }
+}
